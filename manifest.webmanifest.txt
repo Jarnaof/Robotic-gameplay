@@ -1,0 +1,22 @@
+{
+  "name": "ศูนย์รวมเกมหุ่นยนต์ (Robot Arena)",
+  "short_name": "Robot Arena",
+  "description": "เกมจำลองการแข่งขันหุ่นยนต์เตะฟุตบอล 4 ล้อ และ Ring Master รองรับจอย PS4",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f1218",
+  "theme_color": "#2f6fe0",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
