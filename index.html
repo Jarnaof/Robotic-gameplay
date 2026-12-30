@@ -106,11 +106,21 @@ button.home-btn{background:var(--bg);font-weight:700}
 .pr{margin-top:6px}
 small,.m{opacity:.75;font-size:13px;line-height:1.55}
 
+/* ---- จอยเสมือนบนหน้าจอ (Virtual Touch Controls) ---- */
+.v-stick{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:150px;height:150px;border-radius:50%;background:#0006;border:3px solid #fff8;touch-action:none;z-index:10;backdrop-filter:blur(4px)}
+.v-knob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fffc;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.v-btn{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));border-radius:50%;border:3px solid #fff8;background:#0006;color:#fff;padding:0;touch-action:none;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;backdrop-filter:blur(4px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.v-btn:active{transform:scale(.93);background:#0009}
+#sc-kb{right:max(18px,env(safe-area-inset-right));width:110px;height:110px;font-size:46px}
+
+/* ปุ่มหยิบและวางของ Ring Master */
+#rm-grab{right:max(134px,calc(env(safe-area-inset-right) + 116px));width:96px;height:96px;background:rgba(29,107,58,.78)}
+#rm-place{right:max(18px,env(safe-area-inset-right));width:96px;height:96px;background:rgba(47,111,224,.78)}
+.v-btn span.ic{font-size:32px;line-height:1}
+.v-btn span.lb{font-size:12px;margin-top:3px;letter-spacing:.3px}
+
 /* ---- เฉพาะเกม 1: หุ่นยนต์เตะฟุตบอล ---- */
 #sc-c{height:min(94vh,150vw);width:auto;aspect-ratio:520/720;background:#2e333d;border-radius:8px;touch-action:none}
-#sc-stick{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:150px;height:150px;border-radius:50%;background:#0006;border:3px solid #fff8;touch-action:none;z-index:5}
-#sc-knob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fffc;pointer-events:none}
-#sc-kb{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:110px;height:110px;border-radius:50%;border:3px solid #fff8;background:#0006;font-size:48px;color:#fff;padding:0;touch-action:none;z-index:5}
 
 /* ---- เฉพาะเกม 2: Ring Master ---- */
 #rm-cv{width:min(92vh,58vw);height:auto;aspect-ratio:1;background:#8e939c;border-radius:8px;touch-action:none}
@@ -156,11 +166,11 @@ small,.m{opacity:.75;font-size:13px;line-height:1.55}
       </div>
       <div class="g-body">
         <div class="g-title"><span>🎯 Ring Master (วางห่วง)</span></div>
-        <div class="g-desc">แข่งขันเก็บห่วงสีแดง-น้ำเงิน-เหลือง ไปสวมเสาทำคะแนนคูณสอง ชิงไหวชิงพริบหรือวางแผนชนะแบบ End Game</div>
+        <div class="g-desc">แข่งขันเก็บห่วงสีแดง-น้ำเงิน-เหลือง ไปสวมเสาทำคะแนนคูณสอง เลือกแข่ง 1v1, 2v2 หรือดูคอมแข่งกันเอง</div>
         <div class="g-tags">
-          <span class="tag">2v2 กลยุทธ์</span>
-          <span class="tag">เอฟเฟกต์ & แอนิเมชัน</span>
-          <span class="tag">จอย PS4 + คีย์บอร์ด</span>
+          <span class="tag">1v1 / 2v2</span>
+          <span class="tag">โหมด AI vs AI</span>
+          <span class="tag">จอยเสมือน + PS4</span>
         </div>
         <div class="g-btn">▶ เข้าเล่น Ring Master</div>
       </div>
@@ -215,7 +225,7 @@ small,.m{opacity:.75;font-size:13px;line-height:1.55}
      <div class="m" style="margin-top:4px">แข่ง 2 นาที ทีมที่ทำประตูได้มากกว่าชนะ<br>🔵 น้ำเงินยิงประตูบน · 🔴 แดงยิงประตูล่าง<br>เลือกโหมด "คอมแข่งกันเอง" เพื่อดูบอทแข่งกันได้ (เลือก 1v1 หรือ 2v2)<br>พาลูกบอลเข้าก้ามปูด้านหน้าแล้วกดเตะเพื่อยิงแรง<br>ถ้าบอลติดนานเกิน 3 วินาที ระบบจะเริ่มกลางสนามใหม่</div></div>
    </div>
   </div>
-  <div id="sc-stick"><div id="sc-knob"></div></div><button id="sc-kb" aria-label="เตะ">⚽</button>
+  <div id="sc-stick" class="v-stick"><div id="sc-knob" class="v-knob"></div></div><button id="sc-kb" class="v-btn" aria-label="เตะ">⚽</button>
 </div>
 
 <!-- ================= 3. เกมที่ 2: RING MASTER ================= -->
@@ -227,20 +237,51 @@ small,.m{opacity:.75;font-size:13px;line-height:1.55}
       <b>🎯 Ring Master</b>
     </div>
     <div class="card row"><div class="t" id="rm-tm">5:00</div><div class="sr" id="rm-sr">แดง 0</div><div class="sr sb" id="rm-sbb">น้ำเงิน 0</div></div>
-    <div class="card row"><button class="p" id="rm-go">▶ เริ่มแข่ง</button><button id="rm-rs">↺ ล้างสนาม</button><button id="rm-ct">🧮 นับคะแนน</button><button id="rm-pr">-10 แดง</button><button id="rm-pb">-10 น้ำเงิน</button></div>
-    <div class="card row"><b>แข่งกับคอม</b><select id="rm-aim"><option value="off">ปิด</option><option value="b">คอมคุมทีมน้ำเงิน</option><option value="r">คอมคุมทีมแดง</option><option value="all" selected>คอมคุมหุ่นที่ว่างทั้งหมด</option></select><select id="rm-ail"><option value="0">ง่าย</option><option value="1" selected>กลาง</option><option value="2">ยาก</option></select></div>
+    <div class="card">
+      <div class="row">
+        <button class="p" id="rm-go">▶ เริ่มแข่ง</button>
+        <button id="rm-rs">↺ ล้างสนาม</button>
+        <button id="rm-ct">🧮 นับคะแนน</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <span class="m">รูปแบบ</span>
+        <select id="rm-fmt" aria-label="จำนวนผู้เล่น">
+          <option value="1">1 vs 1</option>
+          <option value="2" selected>2 vs 2</option>
+        </select>
+        <select id="rm-gmode" aria-label="โหมดการเล่น">
+          <option value="pvp" selected>คนเล่น / ปกติ</option>
+          <option value="ai">คอมแข่งกันเอง</option>
+        </select>
+        <select id="rm-ail" aria-label="ระดับคอม">
+          <option value="0">ง่าย</option>
+          <option value="1" selected>กลาง</option>
+          <option value="2">ยาก</option>
+        </select>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button id="rm-bteam">⇄ สลับทีม (จอ)</button>
+        <button id="rm-bmode">โหมดจอย</button>
+        <button id="rm-pr">-10 แดง</button>
+        <button id="rm-pb">-10 น้ำเงิน</button>
+      </div>
+    </div>
     <div class="card" id="rm-msg"></div>
     <div class="card" id="rm-sum" style="display:none"></div>
    </div>
    <canvas id="rm-cv" width="620" height="620"></canvas>
    <div class="col">
-    <div class="card"><b>🎮 จอย PS4</b>
+    <div class="card"><b>🎮 จอย PS4 & จอยเสมือน</b>
      <div class="m" style="margin-top:4px">ต่อบลูทูธก่อน (ค้างปุ่ม Share + PS) แล้วกดปุ่มใดก็ได้บนจอยเพื่อเข้าร่วม → ◀ ▶ เลือกทีม → ✕ ยืนยัน<br>ก้านซ้าย/ลูกศร = ขับ · ✕ หรือ R1 = หยิบ · ○ หรือ L1 = วาง<br>△ = สลับโหมดขับ · □ = เปลี่ยนทีม (ก่อนเริ่ม) · กด Options = เริ่มแข่ง · ค้าง Options 1 วินาที = นับคะแนนทันที</div><div id="rm-pads" style="margin-top:6px"></div></div>
     <div class="card" id="rm-pl"></div>
-    <div class="card"><b>⌨️ คีย์บอร์ด (ไม่มีจอย)</b>
+    <div class="card"><b>⌨️ คีย์บอร์ด</b>
      <div class="m" style="margin-top:4px">ทีมแดง: WASD ขับ · F หยิบ · G วาง<br>ทีมน้ำเงิน: ลูกศร ขับ · K หยิบ · L วาง</div></div>
    </div>
   </div>
+  <!-- ปุ่มเสมือนสำหรับ Ring Master บน iPad -->
+  <div id="rm-stick" class="v-stick"><div id="rm-knob" class="v-knob"></div></div>
+  <button id="rm-grab" class="v-btn" aria-label="หยิบห่วง"><span class="ic">✋</span><span class="lb">หยิบ</span></button>
+  <button id="rm-place" class="v-btn" aria-label="วางห่วง"><span class="ic">🎯</span><span class="lb">วาง</span></button>
 </div>
 
 <script>
@@ -769,7 +810,7 @@ window.SoccerGame = (function(){
       d.appendChild(document.createTextNode(' '+t.name));pl.appendChild(d)});
     const aiOnly=$('sc-gmode').value==='ai';
     setTxt('sc-hint',aiOnly?'โหมดคอมแข่งกันเอง (AI vs AI)':nPads?'จอยที่เชื่อมต่อ: '+nPads+' ตัว (ปุ่มสลับทีม/โหมด ใช้กับจอยตัวล่าสุด)':'ยังไม่พบจอย PS4: เชื่อมบลูทูธแล้วกดปุ่มใดก็ได้ 1 ครั้ง ตอนนี้เล่นด้วยจอยเสมือนบนจอ');
-    const d=(nPads||aiOnly)?'none':'block';$('sc-stick').style.display=d;$('sc-kb').style.display=d;
+    const d=(nPads||aiOnly)?'none':'block';$('sc-stick').style.display=d;$('sc-kb').style.display=d?'none':'flex';
   }
 
   function loop(t){
@@ -805,7 +846,6 @@ window.SoccerGame = (function(){
       x.beginPath();x.moveTo(180,0);x.lineTo(180,148);x.stroke();
       x.beginPath();x.arc(180,74,42,0,Math.PI*2);x.stroke();
 
-      // ขยายสเกล 1.45 เท่าเพื่อให้เห็นรายละเอียดหุ่นยนต์ 4 ล้อและลูกบอลชัดเจนบนการ์ด
       const zoom=1.45;
       x.setTransform(zoom,0,0,zoom,180-200*zoom,74-300*zoom);
 
@@ -826,7 +866,6 @@ window.SoccerGame = (function(){
         r:11,roll:t*4.5+kickOffset*0.2,ra:bBlue.a
       };
 
-      // วาดเงา หุ่นยนต์ 2 ทีม และลูกฟุตบอลของจริงจากเอนจินเกม
       [bBlue,bRed].forEach(b=>{
         const kx=b.cd>0.35?Math.sin(((b.cd-0.35)/0.25)*Math.PI)*8:0;
         shp([[-19,-26],[18,-26],[18,26],[-19,26]].map(a=>lw(b,a[0],a[1])),12);
@@ -846,16 +885,19 @@ window.SoccerGame = (function(){
 
 
 /* ============================================================================
-   เกมที่ 2: RING MASTER (หุ่นยนต์วางห่วง - อัปเกรดโมเดลแขนกล & เอฟเฟกต์)
+   เกมที่ 2: RING MASTER (หุ่นยนต์วางห่วง + จอยเสมือน + โหมด 1v1 / 2v2 / AI vs AI)
    ============================================================================ */
 window.RingGame = (function(){
   const $=id=>document.getElementById(id);
   const CL={r:"#e03a3a",b:"#2f6fe0",y:"#e8c81a"};
   function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
   const cl=v=>Math.max(-1,Math.min(1,+v||0));
-  let poles,rings,bots,left=300,run=false,cd=0,fx=[],pen,over="",P={get:id=>id?{name:"จอย "+(+id.slice(1)+1)}:null};
+  let poles,rings,bots,left=300,run=false,cd=0,fx=[],pen,over="",P={get:id=>id?{name:id==="local"?"คุณ":"จอย "+(+id.slice(1)+1)}:null};
   const S=.7,RB=10*S,SP=70,WALLS=[[89,90,91,135],[89,165,91,210],[209,90,211,135],[209,165,211,210],[90,89,210,91],[90,209,210,211]];
   let rafId=null,t0=0,lp=0;
+
+  // ตัวแปรสำหรับการควบคุมผ่านจอยเสมือนบนจอ (Local Touch/Keyboard)
+  const localCtrl={team:"r",mode:"dir",sx:0,sy:0};
 
   /* ---- สนามตามกติกา: 300x300 ซม. โซนเหลือง 120x120 ประตูกว้าง 30 ซม. สตาร์ท 30x30 ---- */
   function init(){
@@ -865,10 +907,38 @@ window.RingGame = (function(){
     rings=[];
     for(let i=0;i<18;i++){const x=150+((i%6)-2.5)*11,j=Math.floor(i/6)*10;rings.push({x,y:12+j,c:"r"},{x,y:288-j,c:"b"})}
     for(let i=0;i<8;i++){const x=123+(i%4)*18,j=Math.floor(i/4)*12;rings.push({x,y:100+j,c:"y"},{x,y:200-j,c:"y"})}
-    const keep={};(bots||[]).forEach(b=>keep[b.team+b.slot]=b);
-    bots=[];[["r",12,142,0],["r",12,158,0],["b",288,142,Math.PI],["b",288,158,Math.PI]].forEach((a,i)=>{const o=keep[a[0]+(i%2)];
-      bots.push({team:a[0],slot:i%2,x:a[1],y:a[2],a:a[3],hold:[],pid:o?o.pid:null,pg:0,pp:0,k:{},ai:{}})});
-    left=300;run=false;cd=0;fx=[];pen={r:0,b:0};over=""
+
+    const perTeam=+$("rm-fmt").value;
+    const keep={};(bots||[]).forEach(b=>{if(b.pid&&b.pid!=="local")keep[b.team+b.slot]=b});
+    bots=[];
+    const configs=perTeam===1
+      ?[["r",15,150,0],["b",285,150,Math.PI]]
+      :[["r",12,142,0],["r",12,158,0],["b",288,142,Math.PI],["b",288,158,Math.PI]];
+
+    configs.forEach((a,i)=>{
+      const slot=perTeam===1?0:(i%2);
+      const o=keep[a[0]+slot];
+      bots.push({team:a[0],slot,x:a[1],y:a[2],a:a[3],hold:[],pid:o?o.pid:null,pg:0,pp:0,k:{},ai:{}});
+    });
+    // อัปเดตดัชนีของจอยที่ผูกอยู่ให้ตรงกับอาเรย์ bots ใหม่
+    for(const padId in assign){
+      const idx=bots.findIndex(b=>b.pid==="p"+padId);
+      if(idx>=0)assign[padId]=idx;else delete assign[padId];
+    }
+
+    left=300;run=false;cd=0;fx=[];pen={r:0,b:0};over="";
+    syncLocalBot();
+  }
+
+  // จัดสรรหุ่นยนต์ให้ผู้เล่นบนหน้าจอ (เมื่อไม่มีจอย PS4 และไม่ได้เปิดโหมดคอมแข่งกันเอง)
+  function syncLocalBot(){
+    const gmode=$("rm-gmode").value;
+    const hasPads=Object.keys(assign).length>0 || Object.keys(pend).length>0;
+    bots.forEach(b=>{if(b.pid==="local")b.pid=null});
+    if(gmode==="pvp" && !hasPads){
+      const target=bots.find(b=>b.team===localCtrl.team && !b.pid) || bots.find(b=>!b.pid);
+      if(target)target.pid="local";
+    }
   }
 
   const circ=b=>[-2.5*S,0,2.5*S].map(o=>({x:b.x+Math.cos(b.a)*o,y:b.y+Math.sin(b.a)*o}));
@@ -877,12 +947,12 @@ window.RingGame = (function(){
     if(mag>=.15){if(k.m==="tank"){f=-sy;t=sx}else{let d=Math.atan2(sy,sx)-b.a;d=Math.atan2(Math.sin(d),Math.cos(d));t=cl(d*3);f=Math.abs(d)<1.2?mag:0}}
     b.vf=(b.vf||0)+(f*SP-(b.vf||0))*Math.min(1,dt*9);b.vt=(b.vt||0)+(t*3.4-(b.vt||0))*Math.min(1,dt*13);
     b.a+=b.vt*dt;b.x+=Math.cos(b.a)*b.vf*dt;b.y+=Math.sin(b.a)*b.vf*dt;b.dist=(b.dist||0)+b.vf*dt}
-  function grab(b){if(b.hold.length>=2)return;const g=grip(b);let bi=-1,bd=9;
+  function grab(b){if(!b||b.hold.length>=2)return;const g=grip(b);let bi=-1,bd=9;
     rings.forEach((r,i)=>{const d=Math.hypot(r.x-g.x,r.y-g.y);if(d<bd){bd=d;bi=i}});if(bi>=0){const r=rings.splice(bi,1)[0];b.hold.push(r.c);addFx({type:"spark",x:g.x,y:g.y,col:r.c,d:.35})}}
-  function place(b){if(!b.hold.length)return;const g=grip(b),c=b.hold.pop();let p=null,bd=8;
+  function place(b){if(!b||!b.hold.length)return;const g=grip(b),c=b.hold.pop();let p=null,bd=8;
     poles.forEach(q=>{const d=Math.hypot(q.x-g.x,q.y-g.y);if(d<bd){bd=d;p=q}});
     if(p&&p.s.length<4){p.s.push(c);p.drop={i:p.s.length-1,t:0};addFx({type:"spark",x:p.x,y:p.y,col:c,d:.35})}
-    else if(p){const ax=b.x-p.x,ay=b.y-p.y,d=Math.hypot(ax,ay)||1;rings.push({x:p.x+ax/d*8,y:p.y+ay/d*8,c});addFx({type:"spark",x:p.x,y:p.y,col:c,d:.3})} // เสาเต็ม 4 วง: วงที่เกินตกลงพื้นข้างเสา
+    else if(p){const ax=b.x-p.x,ay=b.y-p.y,d=Math.hypot(ax,ay)||1;rings.push({x:p.x+ax/d*8,y:p.y+ay/d*8,c});addFx({type:"spark",x:p.x,y:p.y,col:c,d:.3})}
     else{rings.push({x:g.x,y:g.y,c});addFx({type:"spark",x:g.x,y:g.y,col:c,d:.3})}}
   function addFx(o){fx.push(Object.assign({t:0},o))}
   function sc(p){const s=p.s.slice(0,4);if(!s.length)return null;
@@ -913,7 +983,7 @@ window.RingGame = (function(){
         WALLS.forEach(w=>{const cx=Math.max(w[0],Math.min(o.x,w[2])),cy=Math.max(w[1],Math.min(o.y,w[3])),d=Math.hypot(o.x-cx,o.y-cy);if(d<RB&&d>0){b.x+=(o.x-cx)/d*(RB-d);b.y+=(o.y-cy)/d*(RB-d)}});
         poles.forEach(q=>{const d=Math.hypot(o.x-q.x,o.y-q.y),r=RB+2.5;if(d<r&&d>0){b.x+=(o.x-q.x)/d*(r-d);b.y+=(o.y-q.y)/d*(r-d)}});
         if(o.x<RB)b.x+=RB-o.x;if(o.x>300-RB)b.x-=o.x-(300-RB);if(o.y<RB)b.y+=RB-o.y;if(o.y>300-RB)b.y-=o.y-(300-RB)}});
-      for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const A=bots[i],B=bots[j];
+      for(let i=0;i<bots.length;i++)for(let j=i+1;j<bots.length;j++){const A=bots[i],B=bots[j];
         for(const p of circ(A))for(const q of circ(B)){const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<2*RB&&d>0){const m=(2*RB-d)/2,ux=(p.x-q.x)/d,uy=(p.y-q.y)/d;A.x+=ux*m/3;A.y+=uy*m/3;B.x-=ux*m/3;B.y-=uy*m/3}}}}
     if(run){left-=dt;const a=tally();if(left<=0){left=0;finish()}else if(a.eg)finish()}}
 
@@ -983,22 +1053,18 @@ window.RingGame = (function(){
     c.fillStyle="rgba(224,58,58,.3)";c.fillRect(120,6,60,34);c.fillStyle="rgba(47,111,224,.3)";c.fillRect(120,260,60,34);
     [[141,141,"#e03a3a"],[159,141,"#2f6fe0"],[159,159,"#e03a3a"],[141,159,"#2f6fe0"]].forEach(a=>{c.fillStyle=a[2];c.beginPath();c.moveTo(150,150);c.arc(150,150,20,Math.atan2(a[1]-150,a[0]-150)-Math.PI/4,Math.atan2(a[1]-150,a[0]-150)+Math.PI/4);c.fill()});
     c.fillStyle="#111";c.font="bold 5px sans-serif";c.fillText("RINGMASTER",150,94);c.fillText("RINGMASTER",150,206);
-    // เงา
     const FB=[rc(-1.5,-1.5,301.5,0),rc(-1.5,300,301.5,301.5),rc(-1.5,0,0,300),rc(300,0,301.5,300)];
     FB.forEach(w=>shp(w,10));WALLS.forEach(w=>shp(rc(w[0],w[1],w[2],w[3]),10));
     c.lineCap="round";c.strokeStyle=SH;c.lineWidth=2.5;poles.forEach(p=>{c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x+2.8,p.y+3.7);c.stroke()});c.lineCap="butt";
     bots.forEach(b=>shp(botBody(b),9));
-    // วงบนพื้น เสา และวงที่ซ้อนบนเสา
     rings.forEach(r=>ring3d(r.x,r.y,0,r.c,true));
     poles.forEach(pole3d);
     poles.forEach(p=>{p.s.forEach((r,i)=>{if(i>7)return;c.globalAlpha=i<4?1:.5;ring3d(p.x,p.y,.3+i*2.2+(p.drop&&p.drop.i===i?Math.max(0,1-p.drop.t/.2)*9:0),r)});c.globalAlpha=1;
       if(p.s.length>4){c.font="bold 5px sans-serif";c.textAlign="center";c.lineWidth=1.6;c.strokeStyle="#fff";const t="+"+(p.s.length-4)+" ไม่นับ";c.strokeText(t,p.x,p.y-8);c.fillStyle="#d22";c.fillText(t,p.x,p.y-8)}});
-    // ตัวเลขบนเสา
     poles.forEach(p=>{const o=sc(p);
       if(o){const m=o.p/o.v>1,t=String(o.p),x0=p.x-(m?4:0);c.font="bold 7px sans-serif";c.textAlign="center";c.lineWidth=1.6;c.strokeStyle="#fff";c.strokeText(t,x0,p.y+7);c.fillStyle=CL[o.t];c.fillText(t,x0,p.y+7);
         if(m){c.textAlign="left";c.font="bold 5px sans-serif";const x1=x0+t.length*2.3+.4;c.strokeText("×2",x1,p.y+6.2);c.fillStyle="#c77700";c.fillText("×2",x1,p.y+6.2);c.textAlign="center"}}
       else if(p.k==="s"){c.font="bold 5px sans-serif";c.textAlign="center";c.fillStyle="#222";c.fillText(p.v,p.x,p.y+6.5)}});
-    // กำแพงสูง 10 ซม. แล้วหุ่น แล้วซุ้มประตูสูง 30 ซม.
     FB.forEach(w=>extrude(w,10,"#f6f6f8",[245,245,248]));WALLS.forEach(w=>extrude(rc(w[0],w[1],w[2],w[3]),10,"#f6f6f8",[245,245,248]));
     bots.forEach(drawBot);
     [[90,135,165],[210,135,165]].forEach(g=>{[g[1],g[2]].forEach(y=>{shp(rc(g[0]-.8,y-.8,g[0]+.8,y+.8),30);extrude(rc(g[0]-.8,y-.8,g[0]+.8,y+.8),30,"#fff",[235,235,240])});
@@ -1012,8 +1078,9 @@ window.RingGame = (function(){
     if(over){c.fillStyle="rgba(0,0,0,.65)";c.fillRect(0,120,300,60);c.fillStyle="#fff";c.font="bold 10px sans-serif";c.textAlign="center";c.fillText(over,150,150)}}
 
   /* ---- คอมเล่น (AI): วางแผนเส้นทางหลบเสา/กำแพง/หุ่นอื่นด้วย Dijkstra ---- */
-  let aiMode="all",aiLvl=1,navBase=null;
-  const CS=3,NG=100,isAI=b=>!b.pid&&(aiMode==="all"||aiMode===b.team),dst=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),cellOf=v=>Math.max(0,Math.min(NG-1,Math.floor(v/CS)));
+  let aiLvl=1,navBase=null;
+  const isAI=b=>!b.pid;
+  const CS=3,NG=100,dst=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),cellOf=v=>Math.max(0,Math.min(NG-1,Math.floor(v/CS)));
   const H=[];
   function hpush(c,i){H.push([c,i]);let k=H.length-1;while(k>0){const p=(k-1)>>1;if(H[p][0]<=H[k][0])break;[H[p],H[k]]=[H[k],H[p]];k=p}}
   function hpop(){const t=H[0],l=H.pop();if(H.length){H[0]=l;let k=0;for(;;){const a=2*k+1,c=a+1;let m=k;if(a<H.length&&H[a][0]<H[m][0])m=a;if(c<H.length&&H[c][0]<H[m][0])m=c;if(m===k)break;[H[m],H[k]]=[H[k],H[m]];k=m}}return t}
@@ -1075,8 +1142,20 @@ window.RingGame = (function(){
 
   /* ---- ผู้เล่น/สถานะ ---- */
   const name=b=>{const p=b.pid&&P.get(b.pid);return p?p.name:""};
-  function list(){const f=k=>bots.filter(b=>b.team===k).map(b=>b.pid?"🎮 "+name(b)+" ("+b.hold.length+"/2)":isAI(b)?"🤖 คอม ("+b.hold.length+"/2)":"— ว่าง —").join(" , ");
-    $("rm-pl").innerHTML="<b>ผู้เล่น</b><br>แดง: "+f("r")+"<br>น้ำเงิน: "+f("b")+"<br><small>หุ่นที่ไม่มีคนเล่นจะให้คอมคุม (ปรับได้ด้านซ้าย)</small>";const pd=$("rm-pads");if(pd)pd.innerHTML=padsHtml()}
+  function list(){
+    const f=k=>bots.filter(b=>b.team===k).map(b=>b.pid?"🎮 "+name(b)+" ("+b.hold.length+"/2)":isAI(b)?"🤖 คอม ("+b.hold.length+"/2)":"— ว่าง —").join(" , ");
+    const fmtTxt=$("rm-fmt").value+"v"+$("rm-fmt").value;
+    const gmode=$("rm-gmode").value;
+    const hasPads=Object.keys(assign).length>0 || Object.keys(pend).length>0;
+    $("rm-pl").innerHTML="<b>ผู้เข้าแข่งขัน ("+fmtTxt+")</b><br>แดง: "+f("r")+"<br>น้ำเงิน: "+f("b")+"<br><small>"+(gmode==="ai"?"โหมดคอมแข่งกันเอง (AI vs AI)":hasPads?"เชื่อมต่อจอย PS4 แล้ว":"ใช้จอยเสมือนบนจอ ("+(localCtrl.mode==="dir"?"ตามทิศก้าน":"แบบหุ่นจริง")+")")+"</small>";
+    const pd=$("rm-pads");if(pd)pd.innerHTML=padsHtml();
+    // แสดง/ซ่อนปุ่มเสมือนบนหน้าจอ
+    const showVirtual=(gmode==="pvp" && !hasPads);
+    $("rm-stick").style.display=showVirtual?"block":"none";
+    $("rm-grab").style.display=showVirtual?"flex":"none";
+    $("rm-place").style.display=showVirtual?"flex":"none";
+  }
+
   function summaryHtml(){const a=tally(),own=poles.map(sc);let h="<b>🧮 สรุปคะแนน</b><div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px'>";
     ["r","b"].forEach(t=>{const rows=[];poles.forEach((p,i)=>{const r=own[i];if(r&&r.t===t)rows.push((p.k==="s"?"เสา "+p.v+" คะแนน":"เสากลาง")+" → "+r.p)});
       h+="<div><b style='color:"+CL[t]+";font-size:18px'>"+(t==="r"?"แดง ":"น้ำเงิน ")+a.o[t]+"</b><br><small>"+(rows.join("<br>")||"ไม่มีเสาที่ได้คะแนน")+(pen[t]?"<br>โทษ "+pen[t]:"")+"</small></div>"});
@@ -1085,39 +1164,74 @@ window.RingGame = (function(){
     $("rm-tm").textContent=fmt(Math.ceil(left));$("rm-sr").textContent="แดง "+a.o.r;$("rm-sbb").textContent="น้ำเงิน "+a.o.b;
     $("rm-msg").textContent=over||(cd>0?"เตรียมพร้อม…":run?"กำลังแข่ง… ปากคีบอยู่หน้าหุ่น เล็งให้ตรงวงแหวน/เสาแล้วกด หยิบ/วาง":"กด “เริ่มแข่ง” หรือกด Options บนจอย เมื่อพร้อม (ค้าง Options 1 วินาที = นับคะแนนทันที)")}
 
-  const assign={},pend={},hold={},modes={},prev={},TEAMSLOTS={r:[0,1],b:[2,3]},dz=v=>Math.abs(v)<.18?0:v;
+  const assign={},pend={},hold={},modes={},prev={},dz=v=>Math.abs(v)<.18?0:v;
   function pollPads(){const gps=navigator.getGamepads?navigator.getGamepads():[],live={};
     for(const g of gps){if(!g)continue;const id=g.index;live[id]=1;const pr=prev[id]||(prev[id]=[]),bt=i=>!!(g.buttons[i]&&g.buttons[i].pressed),edge=i=>bt(i)&&!pr[i],ax=dz(g.axes[0]||0);
       if(id in pend){const p=pend[id];
         if(bt(14)||bt(4)||ax<-.5)p.t="r";else if(bt(15)||bt(5)||ax>.5)p.t="b";
-        if(edge(0)){const used=Object.values(assign),f=TEAMSLOTS[p.t].find(i=>!used.includes(i));
-          if(f===undefined)p.full=true;else{assign[id]=f;bots[f].pid="p"+id;modes[id]=modes[id]||"dir";delete pend[id]}}
+        if(edge(0)){
+          const f=bots.findIndex(b=>b.team===p.t && (!b.pid || b.pid==="local"));
+          if(f<0)p.full=true;else{assign[id]=f;bots[f].pid="p"+id;modes[id]=modes[id]||"dir";delete pend[id];syncLocalBot()}
+        }
         list()}
-      else if(id in assign){const b=bots[assign[id]];let sx=ax,sy=dz(g.axes[1]||0);
+      else if(id in assign){const b=bots[assign[id]];
+        if(!b){delete assign[id];syncLocalBot();continue}
+        let sx=ax,sy=dz(g.axes[1]||0);
         if(bt(14))sx=-1;if(bt(15))sx=1;if(bt(12))sy=-1;if(bt(13))sy=1;
         if(edge(3)){modes[id]=modes[id]==="dir"?"tank":"dir";list()}
-        if(edge(2)&&!run){b.pid=null;b.k={};pend[id]={t:b.team};delete assign[id];list();g.buttons.forEach((x,i)=>pr[i]=x.pressed);continue}
+        if(edge(2)&&!run){b.pid=null;b.k={};pend[id]={t:b.team};delete assign[id];syncLocalBot();list();g.buttons.forEach((x,i)=>pr[i]=x.pressed);continue}
         b.k={m:modes[id],sx,sy};
         if(run){if(edge(0)||edge(5))grab(b);if(edge(1)||edge(4))place(b)}}
-      else if(g.buttons.some(x=>x.pressed)){pend[id]={t:"r"};list()}
+      else if(g.buttons.some(x=>x.pressed)){pend[id]={t:"r"};syncLocalBot();list()}
       const hs=hold[id]||(hold[id]={});
       if(bt(9)){if(hs.t==null){hs.t=performance.now();hs.f=false}else if(!hs.f&&performance.now()-hs.t>1000){hs.f=true;if(!over)finish()}}
       else{if(hs.t!=null&&!hs.f&&!run&&!cd)$("rm-go").click();hs.t=null}
       g.buttons.forEach((x,i)=>pr[i]=x.pressed)}
-    for(const i in assign)if(!live[i]){bots[assign[i]].pid=null;delete assign[i];list()}
-    for(const i in pend)if(!live[i]){delete pend[i];list()}}
+    for(const i in assign)if(!live[i]){if(bots[assign[i]])bots[assign[i]].pid=null;delete assign[i];syncLocalBot();list()}
+    for(const i in pend)if(!live[i]){delete pend[i];syncLocalBot();list()}}
   function padsHtml(){const T=t=>t==="r"?"🔴 แดง":"🔵 น้ำเงิน";let h="";
     for(const i in pend){const p=pend[i];h+="<div style='padding:4px;border:2px solid "+(p.t==="r"?"#e03a3a":"#2f6fe0")+";border-radius:8px;margin-bottom:4px'><b>จอย "+(+i+1)+"</b> เลือกทีม: <b>"+T(p.t)+"</b><br><small>กด ◀ แดง / น้ำเงิน ▶ แล้วกด ✕ ยืนยัน"+(p.full?" · <span style='color:#d33'>ทีมนี้เต็มแล้ว</span>":"")+"</small></div>"}
-    for(const i in assign)h+="จอย "+(+i+1)+" → "+T(bots[assign[i]].team)+" · "+(modes[i]==="dir"?"ตามทิศก้าน":"แบบหุ่นจริง")+"<br>";
-    return h||"<small>ยังไม่พบจอย (กดปุ่มบนจอยหนึ่งครั้ง)</small>"}
+    for(const i in assign)if(bots[assign[i]])h+="จอย "+(+i+1)+" → "+T(bots[assign[i]].team)+" · "+(modes[i]==="dir"?"ตามทิศก้าน":"แบบหุ่นจริง")+"<br>";
+    return h||"<small>ยังไม่พบจอย (กดปุ่มบนจอยหนึ่งครั้ง หรือเล่นผ่านปุ่มบนจอ)</small>"}
 
-  $("rm-go").onclick=()=>{init();cd=3;list();ui()};$("rm-rs").onclick=()=>{init();list();ui()};
-  $("rm-aim").onchange=()=>{aiMode=$("rm-aim").value;list()};$("rm-ail").onchange=()=>aiLvl=+$("rm-ail").value;
+  // ผูกปุ่มจอยเสมือนบนหน้าจอ iPad สำหรับ Ring Master
+  const rmBase=$("rm-stick"),rmKnob=$("rm-knob");let rmSid=null;
+  function rmMove(e){const r=rmBase.getBoundingClientRect(),R=r.width/2;let dx=e.clientX-r.left-R,dy=e.clientY-r.top-R;const m=Math.hypot(dx,dy)||1,c=Math.min(m,R);dx=dx/m*c;dy=dy/m*c;
+    rmKnob.style.transform="translate("+dx+"px,"+dy+"px)";localCtrl.sx=+(dx/R).toFixed(2);localCtrl.sy=+(dy/R).toFixed(2)}
+  rmBase.onpointerdown=e=>{e.preventDefault();rmSid=e.pointerId;rmBase.setPointerCapture(rmSid);rmMove(e)};
+  rmBase.onpointermove=e=>{if(e.pointerId===rmSid)rmMove(e)};
+  rmBase.onpointerup=rmBase.onpointercancel=e=>{if(e.pointerId!==rmSid)return;rmSid=null;rmKnob.style.transform="";localCtrl.sx=localCtrl.sy=0};
+  $("rm-grab").onpointerdown=e=>{e.preventDefault();if(!run)return;const b=bots.find(x=>x.pid==="local");if(b)grab(b)};
+  $("rm-place").onpointerdown=e=>{e.preventDefault();if(!run)return;const b=bots.find(x=>x.pid==="local");if(b)place(b)};
+
+  $("rm-go").onclick=()=>{init();cd=3;list();ui()};
+  $("rm-rs").onclick=()=>{init();list();ui()};
+  $("rm-fmt").onchange=()=>{init();list();ui();$("rm-fmt").blur()};
+  $("rm-gmode").onchange=()=>{init();list();ui();$("rm-gmode").blur()};
+  $("rm-ail").onchange=()=>aiLvl=+$("rm-ail").value;
   $("rm-ct").onclick=()=>{if(!over){finish();ui()}};
   $("rm-pr").onclick=()=>pen.r-=10;$("rm-pb").onclick=()=>pen.b-=10;
+  $("rm-bteam").onclick=()=>{
+    if(run)return;
+    localCtrl.team=localCtrl.team==="r"?"b":"r";
+    syncLocalBot();list();
+  };
+  $("rm-bmode").onclick=()=>{
+    localCtrl.mode=localCtrl.mode==="dir"?"tank":"dir";
+    const lastPad=Object.keys(modes).pop();
+    if(lastPad)modes[lastPad]=modes[lastPad]==="dir"?"tank":"dir";
+    list();
+  };
+
   const K={};
   addEventListener("keydown",e=>{if(currentMode!=="ring")return;K[e.key.toLowerCase()]=1;if(!run)return;
-    if(e.key==="f")grab(bots[0]);if(e.key==="g")place(bots[0]);if(e.key==="k")grab(bots[2]);if(e.key==="l")place(bots[2]);if(e.key.startsWith("Arrow"))e.preventDefault()});
+    const redBot=bots.find(b=>b.team==="r");
+    const blueBot=bots.find(b=>b.team==="b");
+    if(e.key==="f"&&redBot)grab(redBot);
+    if(e.key==="g"&&redBot)place(redBot);
+    if(e.key==="k"&&blueBot)grab(blueBot);
+    if(e.key==="l"&&blueBot)place(blueBot);
+    if(e.key.startsWith("Arrow"))e.preventDefault()});
   addEventListener("keyup",e=>{K[e.key.toLowerCase()]=0});
 
   function loop(t){
@@ -1126,7 +1240,21 @@ window.RingGame = (function(){
     if(cd>0){cd-=dt;if(cd<=0){cd=0;run=true;addFx({type:"go",d:.9})}}
     pollPads();
     const kR={m:"tank",sx:(K.d?1:0)-(K.a?1:0),sy:(K.s?1:0)-(K.w?1:0)},kB={m:"tank",sx:(K.arrowright?1:0)-(K.arrowleft?1:0),sy:(K.arrowdown?1:0)-(K.arrowup?1:0)};
-    bots.forEach((b,i)=>{if(b.pid)return;if(run&&isAI(b))ai(b,dt);else b.k=i===0?kR:i===2?kB:{}});
+    bots.forEach((b)=>{
+      if(b.pid==="local"){
+        // รวมอินพุตจากปุ่มเสมือนบนหน้าจอ + คีย์บอร์ด
+        let sx=localCtrl.sx,sy=localCtrl.sy,m=localCtrl.mode;
+        if(Math.hypot(sx,sy)<.15){
+          const kb=b.team==="r"?kR:kB;
+          if(kb.sx||kb.sy){sx=kb.sx;sy=kb.sy;m=kb.m;}
+        }
+        b.k={m,sx,sy};
+        return;
+      }
+      if(b.pid)return;
+      if(run&&isAI(b))ai(b,dt);
+      else b.k={};
+    });
     step(dt);draw();ui();
     if(t-lp>500){lp=t;list()}
     rafId=requestAnimationFrame(loop);
@@ -1135,7 +1263,7 @@ window.RingGame = (function(){
   return {
     onEnter(){
       c=mainCtx;
-      if(!poles)init();
+      if(!poles)init();else syncLocalBot();
       list();ui();
       const gps=navigator.getGamepads?navigator.getGamepads():[];
       for(const g of gps)if(g)prev[g.index]=g.buttons.map(b=>b.pressed);
@@ -1154,17 +1282,14 @@ window.RingGame = (function(){
       c.setTransform(1,0,0,1,0,0);
       const grd=c.createRadialGradient(180,74,15,180,74,200);grd.addColorStop(0,'#b8bcc4');grd.addColorStop(1,'#6f7582');c.fillStyle=grd;c.fillRect(0,0,360,148);
 
-      // ซูมเข้าไปที่กลางสนาม Ring Master (3.4 เท่า) เพื่อให้เห็นหุ่นแขนกล 4 ล้อ เสา และห่วงชัดเจน
       const zoom=3.4;
       c.setTransform(zoom,0,0,zoom,180-150*zoom,74-150*zoom);
 
-      // โซนสีเหลืองและลวดลายกลางสนาม
       c.fillStyle='#f2c81c';c.fillRect(102,126,96,48);
       [[141,141,'#e03a3a'],[159,141,'#2f6fe0'],[159,159,'#e03a3a'],[141,159,'#2f6fe0']].forEach(a=>{
         c.fillStyle=a[2];c.beginPath();c.moveTo(150,150);c.arc(150,150,16,Math.atan2(a[1]-150,a[0]-150)-Math.PI/4,Math.atan2(a[1]-150,a[0]-150)+Math.PI/4);c.fill();
       });
 
-      // วาดเสาและห่วงที่สวมอยู่
       const demoPole={x:174,y:150,v:3,k:'s',s:['r','y']};
       c.lineCap='round';c.strokeStyle=SH;c.lineWidth=2.5;c.beginPath();c.moveTo(demoPole.x,demoPole.y);c.lineTo(demoPole.x+2.8,demoPole.y+3.7);c.stroke();c.lineCap='butt';
       ring3d(162,163,0,'y',true);
@@ -1172,7 +1297,6 @@ window.RingGame = (function(){
       pole3d(demoPole);
       demoPole.s.forEach((r,i)=>ring3d(demoPole.x,demoPole.y,.3+i*2.2,r));
 
-      // วาดหุ่นยนต์แขนกล 4 ล้อสีแดงกำลังคีบห่วงและเล็งไปที่เสา
       const demoBot={
         team:'r',slot:0,
         x:135+Math.sin(t*1.4)*4,
